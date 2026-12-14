@@ -77,14 +77,17 @@
       void clone
         .json()
         .then((json) => {
+          const hasDataObject =
+            Boolean(json) &&
+            typeof json === "object" &&
+            Boolean(json.data) &&
+            typeof json.data === "object";
+          if (!hasDataObject) return;
+
           proof.observation = {
             operationName: metadata.operationName,
             status: response.status,
-            hasDataObject:
-              Boolean(json) &&
-              typeof json === "object" &&
-              Boolean(json.data) &&
-              typeof json.data === "object",
+            hasDataObject: true,
           };
           renderMarker();
         })
